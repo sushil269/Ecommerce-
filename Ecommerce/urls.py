@@ -22,8 +22,9 @@ from rest_framework import routers
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('products/',ProductApiView.as_view({"get":"list","post":"create"})),
-    path('producttypes<int:pk>/',ProductApiView.as_view({"get":"retrieve","put":"update","delete":"destroy"})),
-    path('product/type/',ProductTypeApiView.as_view({"get":"list","post":"create"})),
-    path('ratings/<int:pk>/',RatingApiView.as_view({"get":"retrieve","put":"update","delete":"destroy"})),
+    path('product/<int:pk>/',ProductApiView.as_view({"get":"retrieve","put":"update","delete":"destroy"})),
+    path('product/types/',ProductTypeApiView.as_view({"get":"list","post":"create"})),
+    path('product/types/<int:pk>/',ProductTypeApiView.as_view({"get":"retrieve","Put":"update","delete":"destroy"})),
     path('ratings/',RatingApiView.as_view({"get":"list","post":"create"})),
+    path('ratings/<int:pk>/',RatingApiView.as_view({"get":"retrieve","put":"update","delete":"destroy"})),
 ]
